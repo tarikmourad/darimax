@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="DariMax — La plateforme de confiance qui accompagne l'achat d'un appartement neuf au Maroc, du premier clic à la remise des clés : vérification, financement, assurance, notaire.">
+<title>DariMax — Acheter un appartement neuf au Maroc</title>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest">
+
+<!-- iOS : app plein écran -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DariMax">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="/icons/apple-touch-icon.png" media="(orientation: portrait)">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+<link rel="icon" type="image/png" sizes="72x72" href="/icons/icon-72.png">
+
+<link rel="stylesheet" href="/css/app.css?v=4">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('maskan_theme');
+      if (!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- Splash / écran de chargement (affiché au démarrage, masqué par l'app) -->
+<div id="boot-splash">
+  <div class="boot-inner">
+    <img class="boot-mark" src="/icons/icon-192.png" alt="DariMax">
+    <div class="boot-name">DARIMAX</div>
+    <div class="boot-tag">Immobilier de confiance au Maroc</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<div id="net-banner" class="net-banner" hidden></div>
+
+<div id="app"></div>
+
+<script src="/js/api.js?v=4"></script>
+<script src="/js/app.js?v=4"></script>
+</body>
+</html>
